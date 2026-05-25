@@ -1,0 +1,29 @@
+{
+  "app": {
+    "title": "WareFlow",
+    "search": "Search...",
+    "notifications": "Notifications",
+    "logout": "Logout",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "inventory": "Inventory",
+    "warehouses": "Warehouses",
+    "suppliers": "Suppliers",
+    "purchase_orders": "Purchase Orders",
+    "sales_orders": "Sales Orders",
+    "transfers": "Transfers",
+    "reports": "Reports"
+  },
+  "dashboard": {
+    "greeting": "Good {time}, {name}",
+    "refresh": "Refresh",
+    "total_skus": "Total SKUs",
+    "low_stock": "Low Stock",
+    "pending_orders": "Pending Orders",
+    "inventory_value": "Inventory Value",
+    "vs_last_month": "vs last month"
+  }
+}

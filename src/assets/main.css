@@ -1,0 +1,118 @@
+/* ── WareFlow Global Styles ───────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-main: 'Inter', sans-serif;
+  --transition-fast: 0.18s ease;
+  --transition-med: 0.32s ease;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+html, body, #app {
+  height: 100%;
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(92, 107, 192, 0.35); border-radius: 100px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(92, 107, 192, 0.65); }
+
+/* ── Page transitions ──────────────────────────────────────────────────────── */
+.page-enter-active, .page-leave-active { transition: opacity var(--transition-med), transform var(--transition-med); }
+.page-enter-from { opacity: 0; transform: translateY(14px); }
+.page-leave-to { opacity: 0; transform: translateY(-10px); }
+
+/* ── Auth animations ──────────────────────────────────────────────────────── */
+@keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-22px) rotate(4deg); } }
+@keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(92,107,192,0.3); } 50% { box-shadow: 0 0 50px rgba(92,107,192,0.7); } }
+@keyframes blob { 0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; } 50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; } }
+@keyframes drift1 { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -30px) scale(1.05); } 66% { transform: translate(-20px, 20px) scale(0.95); } }
+@keyframes drift2 { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(-25px, 25px) scale(1.08); } 66% { transform: translate(20px, -15px) scale(0.97); } }
+@keyframes drift3 { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(20px, 30px) scale(0.93); } 66% { transform: translate(-30px, -20px) scale(1.06); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes countUp { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-blob { animation: blob 8s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-fade-up { animation: fadeInUp 0.5s ease both; }
+.animate-slide-left { animation: slideInLeft 0.5s ease both; }
+.animate-slide-right { animation: slideInRight 0.5s ease both; }
+
+/* ── Glass card ───────────────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255,255,255,0.07) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+}
+
+/* ── Stat card count-up animation ─────────────────────────────────────────── */
+.stat-value { animation: countUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* ── Gradient text ────────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #5C6BC0, #00BCD4, #7C4DFF);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Sidebar item active glow ─────────────────────────────────────────────── */
+.nav-item-active {
+  background: linear-gradient(90deg, rgba(92,107,192,0.25), rgba(92,107,192,0.05)) !important;
+  border-left: 3px solid #5C6BC0 !important;
+}
+
+/* ── Status chip colors ───────────────────────────────────────────────────── */
+.status-draft    { background: rgba(120,120,120,0.18) !important; color: #9E9E9E !important; }
+.status-sent     { background: rgba(33,150,243,0.18) !important; color: #42A5F5 !important; }
+.status-confirmed{ background: rgba(92,107,192,0.2) !important; color: #7986CB !important; }
+.status-received,.status-delivered,.status-completed { background: rgba(0,230,118,0.15) !important; color: #00E676 !important; }
+.status-shipped,.status-in-transit  { background: rgba(255,215,64,0.15) !important; color: #FFD740 !important; }
+.status-cancelled{ background: rgba(255,82,82,0.15) !important; color: #FF5252 !important; }
+.status-pending  { background: rgba(255,152,0,0.15) !important; color: #FFA726 !important; }
+.status-active   { background: rgba(0,230,118,0.15) !important; color: #00E676 !important; }
+.status-inactive { background: rgba(255,82,82,0.15) !important; color: #FF5252 !important; }
+.status-full     { background: rgba(255,82,82,0.15) !important; color: #FF5252 !important; }
+
+/* ── OTP input ────────────────────────────────────────────────────────────── */
+.otp-input {
+  width: 56px !important;
+  height: 64px !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  border-radius: var(--radius-md) !important;
+  border: 2px solid rgba(92,107,192,0.4) !important;
+  background: rgba(255,255,255,0.05) !important;
+  color: white !important;
+  caret-color: #5C6BC0 !important;
+  transition: all var(--transition-fast) !important;
+  outline: none !important;
+}
+.otp-input:focus { border-color: #5C6BC0 !important; box-shadow: 0 0 0 3px rgba(92,107,192,0.25) !important; }
+.otp-input.filled { border-color: #00BCD4 !important; background: rgba(0,188,212,0.1) !important; }
+
+/* ── Dashboard tweaks ─────────────────────────────────────────────────────── */
+.kpi-card { transition: transform var(--transition-fast), box-shadow var(--transition-fast); }
+.kpi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.25) !important; }
+.v-navigation-drawer { border-right: 1px solid rgba(255,255,255,0.06) !important; }
+.page-content {
+  padding: 24px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+@media (max-width: 600px) { .page-content { padding: 12px; } }

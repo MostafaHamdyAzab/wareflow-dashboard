@@ -1,0 +1,29 @@
+{
+  "app": {
+    "title": "وير فلو",
+    "search": "بحث...",
+    "notifications": "الإشعارات",
+    "logout": "تسجيل الخروج",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات"
+  },
+  "nav": {
+    "dashboard": "لوحة القيادة",
+    "inventory": "المخزون",
+    "warehouses": "المستودعات",
+    "suppliers": "الموردين",
+    "purchase_orders": "أوامر الشراء",
+    "sales_orders": "أوامر البيع",
+    "transfers": "التحويلات",
+    "reports": "التقارير"
+  },
+  "dashboard": {
+    "greeting": "طاب {time}، {name}",
+    "refresh": "تحديث",
+    "total_skus": "إجمالي الأصناف",
+    "low_stock": "مخزون منخفض",
+    "pending_orders": "الطلبات المعلقة",
+    "inventory_value": "قيمة المخزون",
+    "vs_last_month": "مقارنة بالشهر الماضي"
+  }
+}
